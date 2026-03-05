@@ -63,7 +63,7 @@ describe("gateway tool", () => {
 
     try {
       await withEnvAsync(
-        { OPENCLAW_STATE_DIR: stateDir, OPENCLAW_PROFILE: "isolated" },
+        { CLAWITZERMAXX_STATE_DIR: stateDir, CLAWITZERMAXX_PROFILE: "isolated" },
         async () => {
           const tool = requireGatewayTool();
 

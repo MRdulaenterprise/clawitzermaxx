@@ -282,7 +282,7 @@ export async function runOnboardingWizard(
   const localPort = resolveGatewayPort(baseConfig);
   const localUrl = `ws://127.0.0.1:${localPort}`;
   let localGatewayPassword =
-    process.env.OPENCLAW_GATEWAY_PASSWORD ??
+    process.env.CLAWITZERMAXX_GATEWAY_PASSWORD ??
     normalizeSecretInputString(baseConfig.gateway?.auth?.password);
   try {
     const resolvedGatewayPassword = await resolveOnboardingSecretInputString({
@@ -306,7 +306,7 @@ export async function runOnboardingWizard(
 
   const localProbe = await onboardHelpers.probeGatewayReachable({
     url: localUrl,
-    token: baseConfig.gateway?.auth?.token ?? process.env.OPENCLAW_GATEWAY_TOKEN,
+    token: baseConfig.gateway?.auth?.token ?? process.env.CLAWITZERMAXX_GATEWAY_TOKEN,
     password: localGatewayPassword,
   });
   const remoteUrl = baseConfig.gateway?.remote?.url?.trim() ?? "";

@@ -51,8 +51,8 @@ describe("run-node script", () => {
           args: ["--version"],
           env: {
             ...process.env,
-            OPENCLAW_FORCE_BUILD: "1",
-            OPENCLAW_RUNNER_LOG: "0",
+            CLAWITZERMAXX_FORCE_BUILD: "1",
+            CLAWITZERMAXX_RUNNER_LOG: "0",
           },
           spawn,
           execPath: process.execPath,
@@ -62,7 +62,7 @@ describe("run-node script", () => {
         expect(exitCode).toBe(0);
         await expect(fs.readFile(argsPath, "utf-8")).resolves.toContain("exec tsdown --no-clean");
         await expect(fs.readFile(indexPath, "utf-8")).resolves.toContain("sentinel");
-        expect(nodeCalls).toEqual([[process.execPath, "openclaw.mjs", "--version"]]);
+        expect(nodeCalls).toEqual([[process.execPath, "clawitzermaxx.mjs", "--version"]]);
       });
     },
   );

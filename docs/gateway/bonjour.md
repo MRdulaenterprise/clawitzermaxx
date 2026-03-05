@@ -165,11 +165,11 @@ sequences (e.g. spaces become `\032`).
 
 ## Disabling / configuration
 
-- `OPENCLAW_DISABLE_BONJOUR=1` disables advertising (legacy: `OPENCLAW_DISABLE_BONJOUR`).
+- `CLAWITZERMAXX_DISABLE_BONJOUR=1` disables advertising (legacy: `CLAWITZERMAXX_DISABLE_BONJOUR`).
 - `gateway.bind` in `~/.openclaw/openclaw.json` controls the Gateway bind mode.
-- `OPENCLAW_SSH_PORT` overrides the SSH port advertised in TXT (legacy: `OPENCLAW_SSH_PORT`).
-- `OPENCLAW_TAILNET_DNS` publishes a MagicDNS hint in TXT (legacy: `OPENCLAW_TAILNET_DNS`).
-- `OPENCLAW_CLI_PATH` overrides the advertised CLI path (legacy: `OPENCLAW_CLI_PATH`).
+- `CLAWITZERMAXX_SSH_PORT` overrides the SSH port advertised in TXT (legacy: `CLAWITZERMAXX_SSH_PORT`).
+- `CLAWITZERMAXX_TAILNET_DNS` publishes a MagicDNS hint in TXT (legacy: `CLAWITZERMAXX_TAILNET_DNS`).
+- `CLAWITZERMAXX_CLI_PATH` overrides the advertised CLI path (legacy: `CLAWITZERMAXX_CLI_PATH`).
 
 ## Related docs
 

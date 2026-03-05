@@ -30,7 +30,7 @@ x-i18n:
 - [ ] 更新 `package.json` 版本（例如 `2026.1.29`）。
 - [ ] 运行 `pnpm plugins:sync` 以对齐扩展包版本和变更日志。
 - [ ] 更新 CLI/版本字符串：[`src/cli/program.ts`](https://github.com/openclaw/openclaw/blob/main/src/cli/program.ts) 和 [`src/provider-web.ts`](https://github.com/openclaw/openclaw/blob/main/src/provider-web.ts) 中的 Baileys user agent。
-- [ ] 确认包元数据（name、description、repository、keywords、license）以及 `bin` 映射指向 [`openclaw.mjs`](https://github.com/openclaw/openclaw/blob/main/openclaw.mjs) 作为 `openclaw`。
+- [ ] 确认包元数据（name、description、repository、keywords、license）以及 `bin` 映射指向 [`clawitzermaxx.mjs`](https://github.com/openclaw/openclaw/blob/main/clawitzermaxx.mjs) 作为 `openclaw`。
 - [ ] 如果依赖项有变化，运行 `pnpm install` 确保 `pnpm-lock.yaml` 是最新的。
 
 2. **构建和产物**
@@ -52,8 +52,8 @@ x-i18n:
 - [ ] `pnpm check`
 - [ ] `pnpm test`（如需覆盖率输出则使用 `pnpm test:coverage`）
 - [ ] `pnpm release:check`（验证 npm pack 内容）
-- [ ] `OPENCLAW_INSTALL_SMOKE_SKIP_NONROOT=1 pnpm test:install:smoke`（Docker 安装冒烟测试，快速路径；发布前必需）
-  - 如果已知上一个 npm 发布版本有问题，为预安装步骤设置 `OPENCLAW_INSTALL_SMOKE_PREVIOUS=<last-good-version>` 或 `OPENCLAW_INSTALL_SMOKE_SKIP_PREVIOUS=1`。
+- [ ] `CLAWITZERMAXX_INSTALL_SMOKE_SKIP_NONROOT=1 pnpm test:install:smoke`（Docker 安装冒烟测试，快速路径；发布前必需）
+  - 如果已知上一个 npm 发布版本有问题，为预安装步骤设置 `CLAWITZERMAXX_INSTALL_SMOKE_PREVIOUS=<last-good-version>` 或 `CLAWITZERMAXX_INSTALL_SMOKE_SKIP_PREVIOUS=1`。
 - [ ]（可选）完整安装程序冒烟测试（添加非 root + CLI 覆盖）：`pnpm test:install:smoke`
 - [ ]（可选）安装程序 E2E（Docker，运行 `curl -fsSL https://openclaw.ai/install.sh | bash`，新手引导，然后运行真实工具调用）：
   - `pnpm test:install:e2e:openai`（需要 `OPENAI_API_KEY`）

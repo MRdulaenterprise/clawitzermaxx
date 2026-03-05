@@ -46,7 +46,7 @@ openclaw acp client
 openclaw acp client --server-args --url wss://gateway-host:18789 --token-file ~/.openclaw/gateway.token
 
 # Override the server command (default: openclaw)
-openclaw acp client --server "node" --server-args openclaw.mjs acp --url ws://127.0.0.1:19001
+openclaw acp client --server "node" --server-args clawitzermaxx.mjs acp --url ws://127.0.0.1:19001
 ```
 
 Permission model (client debug mode):
@@ -178,9 +178,9 @@ Learn more about session keys at [/concepts/session](/concepts/session).
 Security note:
 
 - `--token` and `--password` can be visible in local process listings on some systems.
-- Prefer `--token-file`/`--password-file` or environment variables (`OPENCLAW_GATEWAY_TOKEN`, `OPENCLAW_GATEWAY_PASSWORD`).
-- ACP runtime backend child processes receive `OPENCLAW_SHELL=acp`, which can be used for context-specific shell/profile rules.
-- `openclaw acp client` sets `OPENCLAW_SHELL=acp-client` on the spawned bridge process.
+- Prefer `--token-file`/`--password-file` or environment variables (`CLAWITZERMAXX_GATEWAY_TOKEN`, `CLAWITZERMAXX_GATEWAY_PASSWORD`).
+- ACP runtime backend child processes receive `CLAWITZERMAXX_SHELL=acp`, which can be used for context-specific shell/profile rules.
+- `openclaw acp client` sets `CLAWITZERMAXX_SHELL=acp-client` on the spawned bridge process.
 
 ### `acp client` options
 

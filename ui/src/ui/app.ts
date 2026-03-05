@@ -88,7 +88,7 @@ import type { NostrProfileFormState } from "./views/channels.nostr-profile-form.
 
 declare global {
   interface Window {
-    __OPENCLAW_CONTROL_UI_BASE_PATH__?: string;
+    __CLAWITZERMAXX_CONTROL_UI_BASE_PATH__?: string;
   }
 }
 

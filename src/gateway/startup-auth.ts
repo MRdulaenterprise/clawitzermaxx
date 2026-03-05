@@ -97,7 +97,7 @@ function hasGatewayTokenCandidate(params: {
   authOverride?: GatewayAuthConfig;
 }): boolean {
   const envToken =
-    params.env.OPENCLAW_GATEWAY_TOKEN?.trim() || params.env.CLAWDBOT_GATEWAY_TOKEN?.trim();
+    params.env.CLAWITZERMAXX_GATEWAY_TOKEN?.trim() || params.env.CLAWDBOT_GATEWAY_TOKEN?.trim();
   if (envToken) {
     return true;
   }
@@ -114,7 +114,7 @@ function hasGatewayTokenCandidate(params: {
 }
 
 function hasGatewayPasswordEnvCandidate(env: NodeJS.ProcessEnv): boolean {
-  return Boolean(env.OPENCLAW_GATEWAY_PASSWORD?.trim() || env.CLAWDBOT_GATEWAY_PASSWORD?.trim());
+  return Boolean(env.CLAWITZERMAXX_GATEWAY_PASSWORD?.trim() || env.CLAWDBOT_GATEWAY_PASSWORD?.trim());
 }
 
 function hasGatewayPasswordOverrideCandidate(params: {

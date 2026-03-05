@@ -83,16 +83,16 @@ async function withOnboardEnv(
     await withEnvAsync(
       {
         HOME: tempHome,
-        OPENCLAW_STATE_DIR: tempHome,
-        OPENCLAW_CONFIG_PATH: configPath,
-        OPENCLAW_SKIP_CHANNELS: "1",
-        OPENCLAW_SKIP_GMAIL_WATCHER: "1",
-        OPENCLAW_SKIP_CRON: "1",
-        OPENCLAW_SKIP_CANVAS_HOST: "1",
-        OPENCLAW_GATEWAY_TOKEN: undefined,
-        OPENCLAW_GATEWAY_PASSWORD: undefined,
+        CLAWITZERMAXX_STATE_DIR: tempHome,
+        CLAWITZERMAXX_CONFIG_PATH: configPath,
+        CLAWITZERMAXX_SKIP_CHANNELS: "1",
+        CLAWITZERMAXX_SKIP_GMAIL_WATCHER: "1",
+        CLAWITZERMAXX_SKIP_CRON: "1",
+        CLAWITZERMAXX_SKIP_CANVAS_HOST: "1",
+        CLAWITZERMAXX_GATEWAY_TOKEN: undefined,
+        CLAWITZERMAXX_GATEWAY_PASSWORD: undefined,
         CUSTOM_API_KEY: undefined,
-        OPENCLAW_DISABLE_CONFIG_CACHE: "1",
+        CLAWITZERMAXX_DISABLE_CONFIG_CACHE: "1",
       },
       async () => {
         await run({ configPath, runtime });

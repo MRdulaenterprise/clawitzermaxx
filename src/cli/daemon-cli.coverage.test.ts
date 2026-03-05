@@ -26,8 +26,8 @@ const buildGatewayInstallPlan = vi.fn(
     programArguments: ["/bin/node", "cli", "gateway", "--port", String(params.port)],
     workingDirectory: process.cwd(),
     environment: {
-      OPENCLAW_GATEWAY_PORT: String(params.port),
-      ...(params.token ? { OPENCLAW_GATEWAY_TOKEN: params.token } : {}),
+      CLAWITZERMAXX_GATEWAY_PORT: String(params.port),
+      ...(params.token ? { CLAWITZERMAXX_GATEWAY_TOKEN: params.token } : {}),
     },
   }),
 );
@@ -113,15 +113,15 @@ describe("daemon-cli coverage", () => {
   beforeEach(() => {
     daemonProgram = createDaemonProgram();
     envSnapshot = captureEnv([
-      "OPENCLAW_STATE_DIR",
-      "OPENCLAW_CONFIG_PATH",
-      "OPENCLAW_GATEWAY_PORT",
-      "OPENCLAW_PROFILE",
+      "CLAWITZERMAXX_STATE_DIR",
+      "CLAWITZERMAXX_CONFIG_PATH",
+      "CLAWITZERMAXX_GATEWAY_PORT",
+      "CLAWITZERMAXX_PROFILE",
     ]);
-    process.env.OPENCLAW_STATE_DIR = "/tmp/openclaw-cli-state";
-    process.env.OPENCLAW_CONFIG_PATH = "/tmp/openclaw-cli-state/openclaw.json";
-    delete process.env.OPENCLAW_GATEWAY_PORT;
-    delete process.env.OPENCLAW_PROFILE;
+    process.env.CLAWITZERMAXX_STATE_DIR = "/tmp/openclaw-cli-state";
+    process.env.CLAWITZERMAXX_CONFIG_PATH = "/tmp/openclaw-cli-state/openclaw.json";
+    delete process.env.CLAWITZERMAXX_GATEWAY_PORT;
+    delete process.env.CLAWITZERMAXX_PROFILE;
     serviceReadCommand.mockResolvedValue(null);
     buildGatewayInstallPlan.mockClear();
   });
@@ -150,10 +150,10 @@ describe("daemon-cli coverage", () => {
     serviceReadCommand.mockResolvedValueOnce({
       programArguments: ["/bin/node", "cli", "gateway", "--port", "19001"],
       environment: {
-        OPENCLAW_PROFILE: "dev",
-        OPENCLAW_STATE_DIR: "/tmp/openclaw-daemon-state",
-        OPENCLAW_CONFIG_PATH: "/tmp/openclaw-daemon-state/openclaw.json",
-        OPENCLAW_GATEWAY_PORT: "19001",
+        CLAWITZERMAXX_PROFILE: "dev",
+        CLAWITZERMAXX_STATE_DIR: "/tmp/openclaw-daemon-state",
+        CLAWITZERMAXX_CONFIG_PATH: "/tmp/openclaw-daemon-state/openclaw.json",
+        CLAWITZERMAXX_GATEWAY_PORT: "19001",
       },
       sourcePath: "/tmp/ai.openclaw.gateway.plist",
     });

@@ -14,13 +14,13 @@ function withNodeServiceEnv(
 ): Record<string, string | undefined> {
   return {
     ...env,
-    OPENCLAW_LAUNCHD_LABEL: resolveNodeLaunchAgentLabel(),
-    OPENCLAW_SYSTEMD_UNIT: resolveNodeSystemdServiceName(),
-    OPENCLAW_WINDOWS_TASK_NAME: resolveNodeWindowsTaskName(),
-    OPENCLAW_TASK_SCRIPT_NAME: NODE_WINDOWS_TASK_SCRIPT_NAME,
-    OPENCLAW_LOG_PREFIX: "node",
-    OPENCLAW_SERVICE_MARKER: NODE_SERVICE_MARKER,
-    OPENCLAW_SERVICE_KIND: NODE_SERVICE_KIND,
+    CLAWITZERMAXX_LAUNCHD_LABEL: resolveNodeLaunchAgentLabel(),
+    CLAWITZERMAXX_SYSTEMD_UNIT: resolveNodeSystemdServiceName(),
+    CLAWITZERMAXX_WINDOWS_TASK_NAME: resolveNodeWindowsTaskName(),
+    CLAWITZERMAXX_TASK_SCRIPT_NAME: NODE_WINDOWS_TASK_SCRIPT_NAME,
+    CLAWITZERMAXX_LOG_PREFIX: "node",
+    CLAWITZERMAXX_SERVICE_MARKER: NODE_SERVICE_MARKER,
+    CLAWITZERMAXX_SERVICE_KIND: NODE_SERVICE_KIND,
   };
 }
 
@@ -30,13 +30,13 @@ function withNodeInstallEnv(args: GatewayServiceInstallArgs): GatewayServiceInst
     env: withNodeServiceEnv(args.env),
     environment: {
       ...args.environment,
-      OPENCLAW_LAUNCHD_LABEL: resolveNodeLaunchAgentLabel(),
-      OPENCLAW_SYSTEMD_UNIT: resolveNodeSystemdServiceName(),
-      OPENCLAW_WINDOWS_TASK_NAME: resolveNodeWindowsTaskName(),
-      OPENCLAW_TASK_SCRIPT_NAME: NODE_WINDOWS_TASK_SCRIPT_NAME,
-      OPENCLAW_LOG_PREFIX: "node",
-      OPENCLAW_SERVICE_MARKER: NODE_SERVICE_MARKER,
-      OPENCLAW_SERVICE_KIND: NODE_SERVICE_KIND,
+      CLAWITZERMAXX_LAUNCHD_LABEL: resolveNodeLaunchAgentLabel(),
+      CLAWITZERMAXX_SYSTEMD_UNIT: resolveNodeSystemdServiceName(),
+      CLAWITZERMAXX_WINDOWS_TASK_NAME: resolveNodeWindowsTaskName(),
+      CLAWITZERMAXX_TASK_SCRIPT_NAME: NODE_WINDOWS_TASK_SCRIPT_NAME,
+      CLAWITZERMAXX_LOG_PREFIX: "node",
+      CLAWITZERMAXX_SERVICE_MARKER: NODE_SERVICE_MARKER,
+      CLAWITZERMAXX_SERVICE_KIND: NODE_SERVICE_KIND,
     },
   };
 }

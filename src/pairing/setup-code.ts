@@ -153,11 +153,11 @@ function pickTailnetIPv4(
 function resolveAuth(cfg: OpenClawConfig, env: NodeJS.ProcessEnv): ResolveAuthResult {
   const mode = cfg.gateway?.auth?.mode;
   const token =
-    env.OPENCLAW_GATEWAY_TOKEN?.trim() ||
+    env.CLAWITZERMAXX_GATEWAY_TOKEN?.trim() ||
     env.CLAWDBOT_GATEWAY_TOKEN?.trim() ||
     cfg.gateway?.auth?.token?.trim();
   const password =
-    env.OPENCLAW_GATEWAY_PASSWORD?.trim() ||
+    env.CLAWITZERMAXX_GATEWAY_PASSWORD?.trim() ||
     env.CLAWDBOT_GATEWAY_PASSWORD?.trim() ||
     normalizeSecretInputString(cfg.gateway?.auth?.password);
 
@@ -195,7 +195,7 @@ async function resolveGatewayPasswordSecretRef(
     return cfg;
   }
   const hasPasswordEnvCandidate = Boolean(
-    env.OPENCLAW_GATEWAY_PASSWORD?.trim() || env.CLAWDBOT_GATEWAY_PASSWORD?.trim(),
+    env.CLAWITZERMAXX_GATEWAY_PASSWORD?.trim() || env.CLAWDBOT_GATEWAY_PASSWORD?.trim(),
   );
   if (hasPasswordEnvCandidate) {
     return cfg;
@@ -206,7 +206,7 @@ async function resolveGatewayPasswordSecretRef(
   }
   if (mode !== "password") {
     const hasTokenCandidate =
-      Boolean(env.OPENCLAW_GATEWAY_TOKEN?.trim() || env.CLAWDBOT_GATEWAY_TOKEN?.trim()) ||
+      Boolean(env.CLAWITZERMAXX_GATEWAY_TOKEN?.trim() || env.CLAWDBOT_GATEWAY_TOKEN?.trim()) ||
       Boolean(cfg.gateway?.auth?.token?.trim());
     if (hasTokenCandidate) {
       return cfg;
