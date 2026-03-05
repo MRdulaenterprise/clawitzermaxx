@@ -15,9 +15,16 @@ A2UI_APP_DIR="$ROOT_DIR/apps/shared/OpenClawKit/Tools/CanvasA2UI"
 
 # Docker builds exclude vendor/apps via .dockerignore.
 # In that environment we can keep a prebuilt bundle only if it exists.
+# Server-only builds (e.g. droplet without vendor/apps): set CLAWITZERMAXX_SKIP_A2UI_BUNDLE=1 to write a stub and continue.
 if [[ ! -d "$A2UI_RENDERER_DIR" || ! -d "$A2UI_APP_DIR" ]]; then
   if [[ -f "$OUTPUT_FILE" ]]; then
     echo "A2UI sources missing; keeping prebuilt bundle."
+    exit 0
+  fi
+  if [[ "${CLAWITZERMAXX_SKIP_A2UI_BUNDLE:-0}" == "1" ]]; then
+    mkdir -p "$(dirname "$OUTPUT_FILE")"
+    echo "// A2UI stub (server-only build; Canvas UI disabled)" > "$OUTPUT_FILE"
+    echo "A2UI sources missing; wrote stub bundle (CLAWITZERMAXX_SKIP_A2UI_BUNDLE=1)."
     exit 0
   fi
   echo "A2UI sources missing and no prebuilt bundle found at: $OUTPUT_FILE" >&2
